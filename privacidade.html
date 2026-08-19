@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de Privacidade · Praças</title>
+    <style>
+      :root {
+        --fundo: #f5f6f8; --superficie: #ffffff; --borda: #e3e6ea;
+        --texto: #14161a; --suave: #4a5261; --tenue: #8b93a1; --acento: #2f6feb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fundo: #0e1116; --superficie: #161a21; --borda: #262b34;
+          --texto: #e9ebee; --suave: #b3bac6; --tenue: #6f7787; --acento: #6f9bff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--fundo); color: var(--texto);
+        font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 5rem;
+      }
+      .marca {
+        font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--tenue); margin: 0 0 .5rem;
+      }
+      h1 { font-size: 1.8rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+      .data { color: var(--tenue); font-size: .9rem; margin: 0 0 2.5rem; }
+      h2 {
+        font-size: 1.15rem; margin: 2.5rem 0 .7rem;
+        padding-top: 1.5rem; border-top: 1px solid var(--borda);
+      }
+      p, li { color: var(--suave); }
+      ul { padding-left: 1.2rem; }
+      li { margin-bottom: .5rem; }
+      strong { color: var(--texto); }
+      a { color: var(--acento); }
+      .destaque {
+        background: var(--superficie); border: 1px solid var(--borda);
+        border-left: 3px solid var(--acento);
+        border-radius: 10px; padding: 1rem 1.25rem; margin: 1.5rem 0;
+      }
+      .destaque p { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="marca">Praças</p>
+      <h1>Política de Privacidade</h1>
+      <p class="data">Atualizada em 19 de agosto de 2026</p>
+
+      <div class="destaque">
+        <p>
+          <strong>O resumo:</strong> o Praças é uma ferramenta pessoal que roda
+          no computador do próprio usuário. Não existe servidor nosso, não
+          existe banco de dados nosso, e nenhum dado sai da máquina dele exceto
+          para o próprio TikTok.
+        </p>
+      </div>
+
+      <h2>Quem somos</h2>
+      <p>
+        O Praças é uma ferramenta de uso pessoal que ajuda uma pessoa a produzir
+        e organizar vídeos curtos para as próprias contas do TikTok. Não é um
+        serviço hospedado: é um programa que a pessoa executa no próprio
+        computador.
+      </p>
+
+      <h2>Que dados são acessados</h2>
+      <p>Com a autorização concedida pelo usuário, a ferramenta acessa:</p>
+      <ul>
+        <li>
+          <strong>Identificação básica da conta</strong> (escopo
+          <code>user.info.basic</code>): identificador aberto, nome de exibição
+          e avatar. Serve apenas para mostrar qual conta está conectada.
+        </li>
+        <li>
+          <strong>Permissão de envio de vídeo</strong> (escopo
+          <code>video.upload</code>): usada para depositar o vídeo produzido na
+          caixa de rascunhos da própria conta do usuário.
+        </li>
+      </ul>
+
+      <h2>Onde os dados ficam</h2>
+      <ul>
+        <li>
+          Tudo é gravado em um arquivo de banco de dados <strong>local</strong>,
+          no computador do usuário.
+        </li>
+        <li>
+          Os tokens de acesso e de renovação são gravados
+          <strong>criptografados</strong> (AES-256-GCM), com uma chave que fica
+          no ambiente da máquina e nunca é transmitida.
+        </li>
+        <li>
+          <strong>Não existe servidor nosso.</strong> Nenhum dado é enviado para
+          infraestrutura de terceiros por esta ferramenta.
+        </li>
+      </ul>
+
+      <h2>Com quem os dados são compartilhados</h2>
+      <p>
+        <strong>Com ninguém.</strong> Não há analytics, rastreadores, anúncios
+        nem venda de dados. As únicas conexões de rede que a ferramenta faz são
+        para as APIs necessárias ao funcionamento — TikTok, para autenticar e
+        enviar o vídeo — e sempre por iniciativa do próprio usuário.
+      </p>
+
+      <h2>A página de conexão</h2>
+      <p>
+        A página que recebe o retorno da autorização é um arquivo HTML estático,
+        sem servidor e sem banco. Ela apenas lê o código de autorização que o
+        TikTok coloca no endereço e mostra na tela, para o usuário copiar. Esse
+        código é de uso único, expira em minutos e, sozinho, não dá acesso a
+        nada: a troca por um token exige um segredo que foi gerado e permaneceu
+        no computador do usuário (PKCE).
+      </p>
+
+      <h2>Retenção e exclusão</h2>
+      <p>
+        Como os dados estão no computador do usuário, ele os apaga quando
+        quiser: basta remover o arquivo de banco de dados local. A autorização
+        também pode ser revogada a qualquer momento nas configurações da própria
+        conta do TikTok, o que invalida os tokens imediatamente.
+      </p>
+
+      <h2>Menores de idade</h2>
+      <p>
+        A ferramenta não se destina a menores de 18 anos e não coleta
+        deliberadamente dados de menores.
+      </p>
+
+      <h2>Mudanças</h2>
+      <p>
+        Alterações nesta política aparecem nesta mesma página, com a data de
+        atualização no topo.
+      </p>
+
+      <h2>Contato</h2>
+      <p>
+        Dúvidas sobre esta política:
+        <a href="mailto:narutouz47@gmail.com">narutouz47@gmail.com</a>
+      </p>
+    </main>
+  </body>
+</html>
