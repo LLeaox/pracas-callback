@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Conectar conta · Praças</title>
+    <style>
+      /*
+        Mesmos tokens do painel. Cor nasce em :root e é redefinida no tema
+        escuro — nunca só dentro do @media, senão um dos temas fica sem ela.
+      */
+      :root {
+        --fundo: #f5f6f8;
+        --superficie: #ffffff;
+        --borda: #e3e6ea;
+        --texto: #14161a;
+        --suave: #5b6371;
+        --tenue: #8b93a1;
+        --acento: #2f6feb;
+        --acento-texto: #ffffff;
+        --ok: #157347;
+        --ok-fundo: #e8f5ee;
+        --erro: #b42318;
+        --erro-fundo: #fdeceb;
+        --neutro-fundo: #eef0f3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fundo: #0e1116;
+          --superficie: #161a21;
+          --borda: #262b34;
+          --texto: #e9ebee;
+          --suave: #9aa2b1;
+          --tenue: #6f7787;
+          --acento: #6f9bff;
+          --acento-texto: #0e1116;
+          --ok: #4ade80;
+          --ok-fundo: #12241a;
+          --erro: #f87171;
+          --erro-fundo: #2b1516;
+          --neutro-fundo: #1f242c;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: var(--fundo);
+        color: var(--texto);
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .cartao {
+        background: var(--superficie);
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 34rem;
+        width: 100%;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
+      }
+      .marca {
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--tenue);
+        margin: 0 0 1rem;
+      }
+      h1 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+      h1.ok { color: var(--ok); }
+      h1.erro { color: var(--erro); }
+      p { margin: 0 0 1rem; color: var(--suave); }
+
+      .codigo {
+        display: block;
+        width: 100%;
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 0.85rem;
+        word-break: break-all;
+        background: var(--neutro-fundo);
+        border: 1px solid var(--borda);
+        border-radius: 10px;
+        padding: 0.9rem;
+        color: var(--texto);
+        resize: none;
+      }
+      .botao {
+        appearance: none;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        margin-top: 0.9rem;
+        padding: 0.6rem 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--acento);
+        background: var(--acento);
+        color: var(--acento-texto);
+      }
+      .botao:hover { filter: brightness(1.08); }
+      .aviso {
+        margin-top: 1.5rem;
+        padding: 0.85rem 1rem;
+        border-left: 3px solid var(--acento);
+        background: var(--neutro-fundo);
+        border-radius: 8px;
+        font-size: 0.9rem;
+      }
+      .erro-caixa {
+        background: var(--erro-fundo);
+        border-left-color: var(--erro);
+      }
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        background: var(--neutro-fundo);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cartao" id="cartao"></main>
+
+    <script>
+      /*
+        Esta página NÃO fala com servidor nenhum. Ela só lê o código que o TikTok
+        colocou na URL e mostra na tela, para você colar no seu computador.
+
+        Isso é seguro por causa do PKCE: o código sozinho não vale nada. Para
+        trocá-lo por um token é preciso o `code_verifier`, que foi gerado na sua
+        máquina e nunca sai de lá.
+      */
+      const params = new URLSearchParams(location.search)
+      const codigo = params.get('code')
+      const erro = params.get('error')
+      const descricao = params.get('error_description')
+
+      const esc = (v) =>
+        String(v ?? '').replace(/[&<>"']/g, (c) =>
+          ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        )
+
+      const cartao = document.getElementById('cartao')
+
+      if (erro) {
+        cartao.innerHTML = `
+          <p class="marca">Praças</p>
+          <h1 class="erro">Autorização recusada</h1>
+          <p>O TikTok respondeu <code>${esc(erro)}</code>.</p>
+          ${descricao ? `<p>${esc(descricao)}</p>` : ''}
+          <div class="aviso erro-caixa">
+            Rode <code>node cli.js conectar --praca &lt;nome&gt;</code> de novo e
+            autorize na tela do TikTok.
+          </div>`
+      } else if (!codigo) {
+        cartao.innerHTML = `
+          <p class="marca">Praças</p>
+          <h1>Nada para mostrar</h1>
+          <p>
+            Esta página só funciona quando o TikTok redireciona para cá com um
+            código. Abra-a a partir do fluxo de conexão, não direto.
+          </p>`
+      } else {
+        cartao.innerHTML = `
+          <p class="marca">Praças</p>
+          <h1 class="ok">Conta autorizada</h1>
+          <p>Copie o código abaixo e cole no terminal para concluir a conexão.</p>
+          <textarea class="codigo" id="codigo" rows="3" readonly>${esc(codigo)}</textarea>
+          <button class="botao" id="copiar">Copiar código</button>
+          <div class="aviso">
+            No computador, rode:<br />
+            <code>node cli.js conectar --praca &lt;nome&gt; --codigo &lt;código&gt;</code>
+            <br /><br />
+            O código vale por pouco tempo e só uma vez. Sozinho ele não dá acesso
+            a nada: a troca por token exige um segredo que ficou na sua máquina.
+          </div>`
+
+        document.getElementById('copiar').addEventListener('click', async (evento) => {
+          const campo = document.getElementById('codigo')
+          try {
+            await navigator.clipboard.writeText(campo.value)
+          } catch {
+            // Sem permissão de área de transferência: seleciona para o usuário
+            // copiar à mão, em vez de fingir que copiou.
+            campo.focus()
+            campo.select()
+          }
+          evento.target.textContent = 'Copiado'
+        })
+      }
+    </script>
+  </body>
+</html>
